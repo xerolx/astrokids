@@ -1,0 +1,1611 @@
+/* ===== RESET E BASE ===== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Nunito", sans-serif;
+    background: #0c0b18;
+    color: #1e293b;
+}
+
+/* ===== TOAST ===== */
+.toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: rgba(245, 158, 11, 0.95);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    z-index: 1000;
+    transition: transform 0.3s ease;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.toast.show {
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ===== MENSAGENS DE ERRO ===== */
+.erro-msg {
+    color: #f87171;
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: 4px;
+    min-height: 16px;
+}
+
+/* ===== TELA FORMULÁRIO ===== */
+#tela-form {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+#tela-form::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at 15% 25%, rgba(79,70,229,.32) 0%, transparent 55%),
+                radial-gradient(ellipse at 85% 75%, rgba(168,85,247,.22) 0%, transparent 55%);
+    pointer-events: none;
+}
+
+canvas#cvs {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.form-wrap {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 520px;
+}
+
+.form-card {
+    background: rgba(255,255,255,.04);
+    border: 1.5px solid rgba(255,255,255,.09);
+    border-radius: 28px;
+    padding: 38px 42px 34px;
+    backdrop-filter: blur(24px);
+    box-shadow: 0 32px 80px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08);
+}
+
+.logo-area {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.logo-rocket {
+    font-size: 52px;
+    display: block;
+    margin-bottom: 6px;
+    filter: drop-shadow(0 0 22px rgba(245,158,11,.6));
+    animation: float 3.5s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+.logo-titulo {
+    font-family: "Baloo 2", cursive;
+    font-size: 34px;
+    font-weight: 900;
+    background: linear-gradient(130deg, #fbbf24 0%, #f59e0b 40%, #c084fc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+}
+
+.logo-sub {
+    color: rgba(255,255,255,.35);
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+.campo {
+    margin-bottom: 15px;
+}
+
+.campo label {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: rgba(255,255,255,.35);
+    margin-bottom: 7px;
+}
+
+.campo input,
+.campo select {
+    width: 100%;
+    background: rgba(255,255,255,.06);
+    border: 1.5px solid rgba(255,255,255,.1);
+    border-radius: 12px;
+    padding: 13px 16px;
+    font-family: "Nunito", sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: white;
+    outline: none;
+    transition: border-color .2s;
+    -webkit-appearance: none;  /* para Safari/Chrome */
+    -moz-appearance: none;     /* para Firefox */
+    appearance: none;          /* padrão oficial */
+}
+
+.campo input:focus,
+.campo select:focus {
+    border-color: rgba(245,158,11,.5);
+    box-shadow: 0 0 0 3px rgba(245,158,11,.1);
+}
+
+.campo select option {
+    background: #1a1829;
+    color: white;
+}
+
+.idades {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+}
+
+.idade-btn {
+    background: rgba(255,255,255,.06);
+    border: 1.5px solid rgba(255,255,255,.1);
+    border-radius: 12px;
+    padding: 12px 6px 10px;
+    color: rgba(255,255,255,.4);
+    font-family: "Baloo 2", cursive;
+    font-size: 22px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all .18s;
+    text-align: center;
+}
+
+.idade-btn small {
+    display: block;
+    font-family: "Nunito", sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.22);
+    margin-top: 1px;
+}
+
+.idade-btn.sel {
+    background: rgba(245,158,11,.14);
+    border-color: #f59e0b;
+    color: #fbbf24;
+}
+
+.btn-gerar {
+    width: 100%;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    border: none;
+    border-radius: 14px;
+    padding: 16px;
+    font-family: "Baloo 2", cursive;
+    font-size: 19px;
+    font-weight: 900;
+    color: white;
+    cursor: pointer;
+    margin-top: 10px;
+    box-shadow: 0 8px 26px rgba(245,158,11,.4);
+    transition: all .18s;
+}
+
+.btn-gerar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(245,158,11,.52);
+}
+
+/* ===== BARRA SUPERIOR ===== */
+#tela-folha {
+    display: none;
+}
+
+.barra {
+    background: #12101e;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+    padding: 11px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.barra-logo {
+    font-family: "Baloo 2", cursive;
+    font-size: 15px;
+    font-weight: 900;
+    color: #fbbf24;
+}
+
+.barra-acoes {
+    display: flex;
+    gap: 9px;
+}
+
+.btn-sec {
+    padding: 8px 16px;
+    border-radius: 9px;
+    font-family: "Nunito", sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    border: none;
+    transition: all .18s;
+}
+
+.btn-voltar-pg {
+    background: rgba(255,255,255,.07);
+    color: rgba(255,255,255,.6);
+    border: 1.5px solid rgba(255,255,255,.09);
+}
+
+.btn-nova {
+    background: rgba(99,102,241,.2);
+    color: #a5b4fc;
+    border: 1.5px solid rgba(99,102,241,.3);
+}
+
+.btn-imprimir {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white;
+    box-shadow: 0 4px 14px rgba(245,158,11,.35);
+}
+
+.preview-area {
+    padding: 22px;
+    background: #1a1829;
+    min-height: calc(100vh - 52px);
+    display: flex;
+    justify-content: center;
+}
+
+/* ===== IMPRESSÃO ===== */
+@page {
+    size: A4;
+    margin: 0;
+}
+
+@media print {
+    #tela-form {
+        display: none !important;
+    }
+    #tela-folha {
+        display: block !important;
+    }
+    .barra {
+        display: none !important;
+    }
+    .preview-area {
+        padding: 0;
+        background: white;
+        min-height: unset;
+    }
+    body {
+        background: white;
+    }
+}
+
+/* ===== FOLHA A4 ===== */
+.a4 {
+    width: 210mm;
+    min-height: 297mm;
+    background: #fffdf7;
+    padding: 8mm 10mm 6mm;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,.4);
+}
+
+.a4::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, #c7d2fe 1px, transparent 1px);
+    background-size: 24px 24px;
+    opacity: .18;
+    pointer-events: none;
+}
+
+/* ===== HEADER DA FOLHA ===== */
+.fh {
+    background: linear-gradient(135deg, #4338ca, #7c3aed 55%, #a855f7);
+    border-radius: 16px;
+    padding: 9px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 6px 20px rgba(99,102,241,.38);
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+    z-index: 1;
+}
+
+.fh::after {
+    content: '';
+    position: absolute;
+    top: -30px;
+    right: -30px;
+    width: 110px;
+    height: 110px;
+    background: rgba(255,255,255,.07);
+    border-radius: 50%;
+}
+
+.fh-left h1 {
+    font-family: "Baloo 2", cursive;
+    font-size: 18px;
+    font-weight: 900;
+    color: white;
+    position: relative;
+    z-index: 1;
+    line-height: 1.1;
+}
+
+.fh-left .sub {
+    font-size: 10px;
+    color: #ddd6fe;
+    font-weight: 700;
+    margin-top: 1px;
+    position: relative;
+    z-index: 1;
+}
+
+.fh-badge {
+    background: rgba(255,255,255,.15);
+    border: 2px solid rgba(255,255,255,.26);
+    border-radius: 50px;
+    padding: 4px 12px;
+    color: white;
+    font-family: "Baloo 2", cursive;
+    font-size: 11px;
+    font-weight: 900;
+    z-index: 1;
+    white-space: nowrap;
+}
+
+/* ===== BOAS-VINDAS ===== */
+.fbv {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7);
+    border: 2px solid #f59e0b;
+    border-radius: 12px;
+    padding: 6px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    z-index: 1;
+    position: relative;
+}
+
+.fbv-emoji {
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.fbv-txt {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #78350f;
+    line-height: 1.38;
+}
+
+.fbv-txt b {
+    color: #b45309;
+    font-size: 12.5px;
+}
+
+/* ===== SEÇÕES ===== */
+.fsec {
+    border-radius: 14px;
+    padding: 7px 9px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.fsec-hdr {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.fsec-titulo {
+    font-family: "Baloo 2", cursive;
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.chip {
+    font-size: 7.5px;
+    font-weight: 900;
+    padding: 2px 8px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: .7px;
+    color: white;
+}
+
+/* ===== AQUECIMENTO ===== */
+.faq {
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    border: 2px solid #93c5fd;
+}
+
+.faq .fsec-titulo {
+    color: #1e40af;
+}
+
+.faq-box {
+    background: white;
+    border-radius: 10px;
+    border-left: 5px solid #3b82f6;
+    padding: 6px 10px;
+}
+
+.faq-inst {
+    font-size: 11px;
+    font-weight: 800;
+    color: #1e3a5f;
+    margin-bottom: 6px;
+    line-height: 1.4;
+}
+
+.faq-resp {
+    margin-top: 6px;
+    padding-top: 5px;
+    border-top: 1.5px dashed #bfdbfe;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.faq-resp-lbl {
+    font-size: 8.5px;
+    font-weight: 900;
+    color: #93c5fd;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.faq-linha {
+    flex: 1;
+    height: 1.5px;
+    background: repeating-linear-gradient(90deg, #93c5fd 0, #93c5fd 8px, transparent 8px, transparent 14px);
+}
+
+/* ===== EXERCÍCIOS ===== */
+.fex {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7);
+    border: 2px solid #fcd34d;
+}
+
+.fex .fsec-titulo {
+    color: #92400e;
+}
+
+.ex-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+}
+
+.ex-grid .card:last-child {
+    grid-column: 1/-1;
+}
+
+.card {
+    background: white;
+    border-radius: 11px;
+    border-top: 4px solid #f59e0b;
+    box-shadow: 0 2px 6px rgba(245,158,11,.09);
+    padding: 6px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.card-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+.cnum {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white;
+    font-family: "Baloo 2", cursive;
+    font-size: 10.5px;
+    font-weight: 900;
+    min-width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.cenun {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #451a03;
+    line-height: 1.3;
+    padding-top: 1px;
+}
+
+.resp {
+    background: #fffbeb;
+    border: 1.5px dashed #fcd34d;
+    border-radius: 7px;
+    padding: 5px 8px;
+    min-height: 32px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+/* ===== CRIATIVO ===== */
+.fcr {
+    background: linear-gradient(135deg, #fff1f2, #ffe4e6);
+    border: 2px solid #fda4af;
+}
+
+.fcr .fsec-titulo {
+    color: #be123c;
+}
+
+.fcr-desc {
+    font-size: 11px;
+    color: #881337;
+    font-weight: 700;
+    background: white;
+    border-radius: 9px;
+    padding: 5px 9px;
+    border-left: 4px solid #f43f5e;
+    line-height: 1.4;
+    margin-bottom: 5px;
+}
+
+.caixa {
+    height: 100px;
+    border: 2.5px dashed #fda4af;
+    border-radius: 12px;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+}
+
+.caixa-label {
+    color: #fda4af;
+    font-family: "Baloo 2", cursive;
+    font-weight: 900;
+    font-size: 9.5px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+/* ===== RODAPÉ ===== */
+.ffooter {
+    margin-top: 2px;
+    padding-top: 5px;
+    border-top: 2px dashed #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    z-index: 1;
+    position: relative;
+}
+
+.ffrase-box {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+    border: 2px solid #86efac;
+    border-radius: 9px;
+    padding: 4px 10px;
+    flex: 1;
+}
+
+.ffrase {
+    color: #166534;
+    font-weight: 800;
+    font-style: italic;
+    font-size: 10px;
+    line-height: 1.3;
+}
+
+.ffooter-dir {
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.fdata {
+    font-size: 9px;
+    color: #94a3b8;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.fcredito {
+    font-size: 7px;
+    color: #c7d2fe;
+    text-transform: uppercase;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+/* ===== COMPONENTES DOS EXERCÍCIOS ===== */
+.figs-row {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.fig-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.fig-circ {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2.5px solid #bfdbfe;
+    background: #f0f9ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+}
+
+.fig-nome {
+    font-size: 7.5px;
+    font-weight: 800;
+    color: #1d4ed8;
+    text-transform: uppercase;
+}
+
+.fig-ini {
+    font-family: "Baloo 2", cursive;
+    font-size: 10px;
+    font-weight: 900;
+    color: white;
+    background: #3b82f6;
+    border-radius: 4px;
+    padding: 1px 5px;
+}
+
+.sf-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+    width: 100%;
+}
+
+.sf-bloco {
+    display: flex;
+    align-items: center;
+    gap: 1px;
+    background: #fef3c7;
+    border-radius: 6px;
+    padding: 3px 6px;
+}
+
+.sf-sil {
+    font-family: "Baloo 2", cursive;
+    font-size: 14px;
+    font-weight: 900;
+    color: #92400e;
+}
+
+.sf-vazio {
+    display: inline-block;
+    font-family: "Baloo 2", cursive;
+    font-size: 14px;
+    font-weight: 900;
+    border-bottom: 2.5px solid #f59e0b;
+    min-width: 26px;
+    text-align: center;
+    padding: 0 2px;
+}
+
+.sf-ico {
+    font-size: 15px;
+    margin-left: 2px;
+}
+
+.rima-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+}
+
+.rima-ancora {
+    font-family: "Baloo 2", cursive;
+    font-size: 12px;
+    font-weight: 900;
+    color: white;
+    background: #f59e0b;
+    border-radius: 7px;
+    padding: 2px 8px;
+}
+
+.rima-seta {
+    color: #f59e0b;
+    font-weight: 900;
+    font-size: 12px;
+}
+
+.rima-op {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+}
+
+.rima-circ {
+    width: 30px;
+    height: 30px;
+    border: 2px solid #fcd34d;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    background: white;
+}
+
+.rima-lbl {
+    font-size: 7px;
+    font-weight: 800;
+    color: #92400e;
+    text-transform: uppercase;
+}
+
+.monte-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 3px;
+}
+
+.peca {
+    font-family: "Baloo 2", cursive;
+    font-size: 13px;
+    font-weight: 900;
+    color: white;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    border-radius: 6px;
+    padding: 2px 7px;
+}
+
+.op-sinal {
+    font-family: "Baloo 2", cursive;
+    font-size: 13px;
+    font-weight: 900;
+    color: #f59e0b;
+}
+
+.op-result {
+    font-family: "Baloo 2", cursive;
+    font-size: 12px;
+    font-weight: 900;
+    color: #b45309;
+    border-bottom: 2px solid #f59e0b;
+    min-width: 50px;
+    text-align: center;
+    padding: 0 2px;
+}
+
+.ligar-wrap {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 3px;
+}
+
+.ligar-col {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.ligar-fig {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 18px;
+}
+
+.ligar-pt {
+    width: 7px;
+    height: 7px;
+    border: 2px solid #f59e0b;
+    border-radius: 50%;
+    background: white;
+    flex-shrink: 0;
+}
+
+.ligar-nome-item {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.ligar-pt-dir {
+    width: 7px;
+    height: 7px;
+    border: 2px solid #f59e0b;
+    border-radius: 50%;
+    background: white;
+    flex-shrink: 0;
+}
+
+.ligar-nome {
+    font-family: "Baloo 2", cursive;
+    font-size: 11px;
+    font-weight: 900;
+    color: #92400e;
+    background: #fef3c7;
+    border-radius: 5px;
+    padding: 2px 6px;
+}
+
+.ligar-meio {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.ligar-linha {
+    height: 1.5px;
+    background: repeating-linear-gradient(90deg, #fcd34d 0, #fcd34d 5px, transparent 5px, transparent 9px);
+}
+
+.grade-wrap {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+}
+
+.grade-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+}
+
+.grade-emoji {
+    font-size: 22px;
+}
+
+.grade-quadrados {
+    display: flex;
+    gap: 2px;
+}
+
+.quadrado {
+    width: 20px;
+    height: 20px;
+    border: 1.5px solid #fcd34d;
+    border-radius: 4px;
+    background: white;
+}
+
+.complete-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+}
+
+.complete-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.ci-emoji {
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.ci-letras {
+    display: flex;
+    gap: 2px;
+}
+
+.ci-letra {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Baloo 2", cursive;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.ci-letra.dada {
+    background: #fef3c7;
+    border: 1.5px solid #fcd34d;
+    color: #92400e;
+}
+
+.ci-letra.vazia {
+    background: white;
+    border: 2px solid #f59e0b;
+}
+
+.separa-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+}
+
+.sep-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sep-emoji {
+    font-size: 17px;
+    flex-shrink: 0;
+}
+
+.sep-palavra {
+    font-family: "Baloo 2", cursive;
+    font-size: 13px;
+    font-weight: 900;
+    color: #92400e;
+}
+
+.sep-traco {
+    flex: 1;
+    border-bottom: 2px solid #fcd34d;
+    min-width: 50px;
+}
+
+.ordena-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+}
+
+.ordena-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.ordena-emoji {
+    font-size: 17px;
+    flex-shrink: 0;
+}
+
+.letras-bag {
+    display: flex;
+    gap: 2px;
+    flex-wrap: wrap;
+}
+
+.letra-balao {
+    font-family: "Baloo 2", cursive;
+    font-size: 13px;
+    font-weight: 900;
+    color: white;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ordena-seta {
+    color: #f59e0b;
+    font-weight: 900;
+    font-size: 13px;
+}
+
+.ordena-linha {
+    flex: 1;
+    border-bottom: 2px solid #fcd34d;
+    min-width: 40px;
+}
+
+.frases-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+}
+
+.frase-bloco {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.frase-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.frase-emoji {
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.frase-txt {
+    font-family: "Baloo 2", cursive;
+    font-size: 11px;
+    font-weight: 900;
+    color: #92400e;
+}
+
+.frase-lacuna {
+    display: inline-block;
+    font-family: "Baloo 2", cursive;
+    font-size: 11px;
+    border-bottom: 2px solid #f59e0b;
+    min-width: 55px;
+}
+
+.frase-opcoes {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.frase-opcao {
+    font-family: "Baloo 2", cursive;
+    font-size: 10px;
+    font-weight: 900;
+    background: #fef3c7;
+    border: 1.5px solid #fcd34d;
+    border-radius: 5px;
+    padding: 2px 6px;
+    color: #92400e;
+}
+
+.ditado-wrap {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    width: 100%;
+}
+
+.ditado-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.ditado-emoji {
+    font-size: 26px;
+}
+
+.ditado-linha {
+    width: 64px;
+    border-bottom: 2px solid #f59e0b;
+}
+
+.caca-wrap {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.caca-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5px;
+}
+
+.caca-row {
+    display: flex;
+    gap: 1.5px;
+}
+
+.caca-cel {
+    width: 16px;
+    height: 16px;
+    border: 1px solid #fcd34d;
+    border-radius: 2px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Baloo 2", cursive;
+    font-size: 9px;
+    font-weight: 900;
+    color: #92400e;
+}
+
+.caca-palavras {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    justify-content: center;
+    padding-left: 4px;
+    min-width: 80px;
+}
+
+.caca-pal-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 9px;
+    font-weight: 800;
+    color: #92400e;
+}
+
+.circule-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+}
+
+.circule-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.circule-alvo {
+    font-family: "Baloo 2", cursive;
+    font-size: 12px;
+    font-weight: 900;
+    color: white;
+    background: #f59e0b;
+    border-radius: 6px;
+    padding: 2px 8px;
+}
+
+.circule-seta {
+    color: #f59e0b;
+    font-weight: 900;
+}
+
+.letra-box {
+    font-family: "Baloo 2", cursive;
+    font-size: 14px;
+    font-weight: 900;
+    width: 26px;
+    height: 26px;
+    border: 2px solid #fcd34d;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #92400e;
+    background: white;
+}
+
+.pares-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+}
+
+.pares-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.pares-alvo {
+    font-family: "Baloo 2", cursive;
+    font-size: 11px;
+    font-weight: 900;
+    background: #fef3c7;
+    border: 1.5px solid #fcd34d;
+    border-radius: 6px;
+    padding: 2px 8px;
+    color: #92400e;
+    white-space: nowrap;
+}
+
+.pares-opcoes {
+    display: flex;
+    gap: 3px;
+    flex-wrap: wrap;
+}
+
+.pares-opcao {
+    font-family: "Baloo 2", cursive;
+    font-size: 11px;
+    font-weight: 900;
+    background: white;
+    border: 1.5px solid #fcd34d;
+    border-radius: 6px;
+    padding: 2px 7px;
+    color: #92400e;
+}
+
+/* ===== RESPONSIVIDADE MOBILE ===== */
+@media (max-width: 600px) {
+    /* Formulário */
+    .form-card {
+        padding: 25px 20px;
+    }
+    
+    .logo-titulo {
+        font-size: 28px;
+    }
+    
+    .idades {
+        gap: 5px;
+    }
+    
+    .idade-btn {
+        font-size: 20px;
+        padding: 10px 3px;
+    }
+    
+    /* Folha em visualização mobile (não impressão) */
+    .preview-area {
+        padding: 10px;
+    }
+    
+    .a4 {
+        width: 100%;
+        padding: 15px 12px;
+        box-shadow: none;
+        transform: scale(0.9);
+        transform-origin: top center;
+    }
+    
+    /* Grid de exercícios - 1 coluna no mobile */
+    .ex-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Aumentar área de toque */
+    .letra-box {
+        width: 32px;
+        height: 32px;
+        font-size: 16px;
+    }
+    
+    .caca-cel {
+        width: 20px;
+        height: 20px;
+        font-size: 11px;
+    }
+    
+    .grade-emoji {
+        font-size: 28px;
+    }
+    
+    .quadrado {
+        width: 24px;
+        height: 24px;
+    }
+    
+    /* Ajustes para não quebrar layout */
+    .fig-circ {
+        width: 45px;
+        height: 45px;
+        font-size: 24px;
+    }
+    
+    .rima-wrap {
+        gap: 8px;
+    }
+    
+    .btn-sec {
+        padding: 6px 10px;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 380px) {
+    /* Telas muito pequenas (iPhone SE) */
+    .form-card {
+        padding: 20px 15px;
+    }
+    
+    .logo-rocket {
+        font-size: 42px;
+    }
+    
+    .logo-titulo {
+        font-size: 24px;
+    }
+    
+    .a4 {
+        transform: scale(0.85);
+    }
+    
+    .barra-acoes {
+        gap: 5px;
+    }
+    
+    .btn-sec {
+        padding: 5px 8px;
+        font-size: 10px;
+    }
+}
+
+/* ===== CORREÇÕES DE IMPRESSÃO A4 ===== */
+@media print {
+    /* Garantir que tudo fique em uma página */
+    .a4 {
+        height: 297mm !important;
+        max-height: 297mm !important;
+        overflow: hidden !important;
+        page-break-after: avoid !important;
+        page-break-inside: avoid !important;
+        padding: 5mm 8mm 3mm !important; /* Reduzir padding */
+    }
+    
+    /* Forçar todos os elementos a ficarem na mesma página */
+    .fh, .fbv, .fsec, .ffooter {
+        page-break-inside: avoid !important;
+        page-break-after: avoid !important;
+    }
+    
+    /* Ajustar espaçamentos para caber */
+    .fsec {
+        padding: 4px 6px !important;
+        margin-bottom: 2px !important;
+    }
+    
+    .faq-box {
+        padding: 4px 6px !important;
+    }
+    
+    .card {
+        padding: 4px 5px !important;
+        margin-bottom: 2px !important;
+    }
+    
+    .resp {
+        padding: 3px 5px !important;
+        min-height: 28px !important;
+    }
+    
+    /* Reduzir tamanhos para caber */
+    .fig-circ {
+        width: 32px !important;
+        height: 32px !important;
+        font-size: 18px !important;
+    }
+    
+    .fig-nome {
+        font-size: 6.5px !important;
+    }
+    
+    .grade-emoji {
+        font-size: 18px !important;
+    }
+    
+    .quadrado {
+        width: 16px !important;
+        height: 16px !important;
+    }
+    
+    .caca-cel {
+        width: 12px !important;
+        height: 12px !important;
+        font-size: 7px !important;
+    }
+    
+    .caca-palavras {
+        min-width: 60px !important;
+    }
+    
+    .caca-pal-item {
+        font-size: 7px !important;
+    }
+    
+    .caixa {
+        height: 70px !important;
+    }
+    
+    /* Reduzir fonte das instruções */
+    .faq-inst {
+        font-size: 9px !important;
+        margin-bottom: 3px !important;
+    }
+    
+    .cenun {
+        font-size: 9px !important;
+    }
+    
+    .ffrase {
+        font-size: 8px !important;
+    }
+    
+    .fdata {
+        font-size: 7px !important;
+    }
+    
+    .fcredito {
+        font-size: 6px !important;
+    }
+    
+    /* Ajustar grid dos exercícios */
+    .ex-grid {
+        gap: 3px !important;
+    }
+    
+    /* Remover sombras e efeitos que ocupam espaço visual */
+    .card, .faq-box, .fbv {
+        box-shadow: none !important;
+    }
+    
+    /* Garantir que nada vaze */
+    * {
+        max-height: 297mm;
+    }
+}
+
+/* Versão para visualização na tela (mantém o original) */
+@media screen {
+    .a4 {
+        box-shadow: 0 20px 60px rgba(0,0,0,.4);
+    }
+}
+
+/* ===== MAIS ESPAÇO PARA ESCRITA ===== */
+.resp {
+    min-height: 60px !important; /* Aumenta espaço mínimo */
+    padding: 8px 10px !important;
+}
+
+.ditado-linha {
+    width: 100% !important; /* Linhas ocupam toda largura */
+    height: 40px !important; /* Mais altura */
+    margin-bottom: 10px;
+}
+
+/* Linhas de escrita em geral */
+[class*="linha"], [class*="traco"] {
+    height: 40px !important;
+    margin: 10px 0;
+}
+
+/* Para o exercício de ligar */
+.ligar-linha {
+    height: 30px !important;
+    margin: 15px 0 !important;
+}
+
+/* Para rimas */
+.rima-wrap {
+    margin-bottom: 15px;
+}
+
+/* Para ditado */
+.ditado-item {
+    margin-bottom: 15px;
+}
+
+/* ===== CORREÇÕES DE ESPAÇAMENTO ===== */
+.faq-box {
+    padding: 15px !important;
+}
+
+.figs-row {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 15px !important;
+    padding: 10px !important;
+}
+
+.fig-item {
+    background: rgba(255,255,255,0.5);
+    padding: 10px !important;
+    border-radius: 12px !important;
+}
+
+.fig-circ {
+    width: 60px !important;
+    height: 60px !important;
+    font-size: 32px !important;
+    margin-bottom: 5px !important;
+}
+
+.fig-nome {
+    font-size: 11px !important;
+    margin-bottom: 3px !important;
+}
+
+.fig-ini {
+    font-size: 12px !important;
+    padding: 3px 10px !important;
+}
+
+/* Linhas de escrita com mais espaço */
+.faq-resp, .resp-linha {
+    margin-top: 15px !important;
+}
+
+.faq-linha, .resp-linha {
+    height: 40px !important;
+    border-bottom: 3px dashed #f59e0b !important;
+}
+
+/* Cards com mais espaço interno */
+.card {
+    padding: 12px !important;
+}
+
+.resp {
+    min-height: 80px !important;
+    padding: 12px !important;
+}
+
+/* Grid de exercícios */
+.ex-grid {
+    gap: 12px !important;
+}
+
+/* Espaço para escrita no inicial igual */
+.pares-wrap {
+    padding: 10px !important;
+}
+
+.pares-row {
+    margin-bottom: 15px !important;
+}

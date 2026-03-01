@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AstroKids — Atividades de Alfabetização</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <!-- TELA DO FORMULÁRIO -->
+    <div id="tela-form">
+        <canvas id="cvs"></canvas>
+        <div class="form-wrap">
+            <div class="form-card">
+                <div class="logo-area">
+                    <span class="logo-rocket">🚀</span>
+                    <div class="logo-titulo">AstroKids</div>
+                    <div class="logo-sub">Atividades personalizadas de alfabetização</div>
+                </div>
+                
+                <div class="campo">
+                    <label>Nome da criança</label>
+                    <input type="text" id="inp-nome" placeholder="Ex: Ana, Pedro, Lara..." maxlength="20">
+                    <div id="erro-nome" class="erro-msg"></div>
+                </div>
+                
+                <div class="campo">
+                    <label>Idade</label>
+                    <div class="idades">
+                        <button class="idade-btn" data-idade="4">4<small>anos</small></button>
+                        <button class="idade-btn" data-idade="5">5<small>anos</small></button>
+                        <button class="idade-btn" data-idade="6">6<small>anos</small></button>
+                    </div>
+                    <div id="erro-idade" class="erro-msg"></div>
+                </div>
+                
+                <div class="campo">
+                    <label>Tema</label>
+                    <select id="inp-tema">
+                        <option value="">Escolha um tema...</option>
+                        <optgroup label="🐾 Animais">
+                            <option value="animais">🦁 Animais da Savana</option>
+                            <option value="mar">🌊 Fundo do Mar</option>
+                            <option value="floresta">🌳 Floresta</option>
+                            <option value="fazenda">🐄 Na Fazenda</option>
+                            <option value="dinossauros">🦕 Dinossauros</option>
+                        </optgroup>
+                        <optgroup label="🌍 Mundo">
+                            <option value="espaco">🚀 Espaço</option>
+                            <option value="clima">⛅ Clima e Estações</option>
+                            <option value="transportes">🚗 Transportes</option>
+                        </optgroup>
+                        <optgroup label="🎭 Cultura">
+                            <option value="frutas">🍎 Frutas</option>
+                            <option value="circo">🎪 Circo</option>
+                            <option value="contos">🏰 Contos de Fada</option>
+                            <option value="instrumentos">🎸 Instrumentos</option>
+                            <option value="esportes">⚽ Esportes</option>
+                        </optgroup>
+                        <optgroup label="👨‍👩‍👧 Pessoas">
+                            <option value="corpo">🧠 Corpo Humano</option>
+                            <option value="profissoes">👩‍🔬 Profissões</option>
+                        </optgroup>
+                    </select>
+                    <div id="erro-tema" class="erro-msg"></div>
+                </div>
+                
+                <button class="btn-gerar" id="btn-gerar">✨ Gerar Atividade</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TELA DA FOLHA -->
+    <div id="tela-folha" style="display: none;">
+        <div class="barra">
+            <div class="barra-logo">🚀 AstroKids</div>
+            <div class="barra-acoes">
+                <button class="btn-sec btn-voltar-pg" id="btn-voltar">← Voltar</button>
+                <button class="btn-sec btn-nova" id="btn-nova">🔄 Nova variação</button>
+                <button class="btn-sec btn-imprimir" id="btn-imprimir">🖨️ Imprimir</button>
+            </div>
+        </div>
+        <div class="preview-area">
+            <div class="a4" id="folha"></div>
+        </div>
+    </div>
+
+    <!-- TOAST PARA MENSAGENS -->
+    <div id="toast" class="toast">✨</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
